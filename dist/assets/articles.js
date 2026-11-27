@@ -101,51 +101,30 @@ const biIphoneApp = {
 const articles = [
   {
     id: 'cong-ho-tro-it',
+    aliases: ['cai-dat-app-bi-iphone'],
     pinRank: 0,
     compactReadingLayout: true,
-    hideHeaderJump: true,
-    quickJump: { target: 'bi-guide-android', label: 'Chuyển nhanh hướng dẫn trên Android' },
-    jumpTargets: ['bi-guide-ios', 'bi-guide-android'],
+    hideArticleSummary: true,
     sample: true,
     section: 'news',
     category: 'update',
-    title: 'HƯỚNG DẪN CÀI ĐẶT & CẬP NHẬT APP BI TRÊN IPHONE VÀ ANDROID',
-    summary: '',
+    title: 'HƯỚNG DẪN CÀI ĐẶT & CẬP NHẬT APP BI TRÊN IPHONE',
+    summary: 'Các bước tải TestFlight, quét mã QR nhận lời mời cài đặt và cập nhật ứng dụng HRP BI trên iPhone.',
+    keywords: 'cai dat cap nhat app bi hrp iphone ios testflight qr safari camera',
     date: '2026-11-12',
-    minutes: 3,
+    minutes: 2,
     image: 'hero.webp',
     featured: true,
+    featuredPlatform: 'ios',
+    featuredBadge: 'iPhone · TestFlight',
+    featuredThumb: 'featured-ios',
     hideFeaturedSampleLabel: true,
-    featuredFooterImage: { src: 'ios-vs-android.png', alt: 'Biểu trưng Android và iOS', width: 690, height: 362 },
     body: `
       <div class="bi-guide bi-guide-v2">
-        <nav class="bi-platform-nav" aria-label="Chọn nền tảng điện thoại">
-          <a class="bi-platform-switch bi-platform-switch--ios" href="#bai-viet/cong-ho-tro-it?jump=bi-guide-ios" data-jump-target="bi-guide-ios">
-            <span class="bi-platform-switch-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43Zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45Z"/></svg>
-            </span>
-            <span class="bi-platform-switch-copy">
-              <strong>Dành cho iPhone (iOS)</strong>
-              <small>Cài đặt &amp; cập nhật qua Apple TestFlight</small>
-            </span>
-            <span class="bi-platform-switch-go" aria-hidden="true">Xem ngay ↓</span>
-          </a>
-          <a class="bi-platform-switch bi-platform-switch--android" href="#bai-viet/cong-ho-tro-it?jump=bi-guide-android" data-jump-target="bi-guide-android">
-            <span class="bi-platform-switch-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.523 15.341a.857.857 0 1 1 .001-1.715.857.857 0 0 1-.001 1.715Zm-11.046 0a.857.857 0 1 1 .001-1.715.857.857 0 0 1-.001 1.715Zm11.405-6.02 1.997-3.459a.416.416 0 0 0-.721-.416l-2.022 3.503A12.14 12.14 0 0 0 12 8.018c-1.852 0-3.597.338-5.136.931L4.842 5.446a.416.416 0 0 0-.721.416l1.997 3.459C2.688 11.186.435 14.66.24 18.75h23.52c-.195-4.09-2.448-7.564-5.878-9.429Z"/></svg>
-            </span>
-            <span class="bi-platform-switch-copy">
-              <strong>Dành cho Android</strong>
-              <small>Tải &amp; cập nhật trực tiếp trên Google Play</small>
-            </span>
-            <span class="bi-platform-switch-go" aria-hidden="true">Xem ngay ↓</span>
-          </a>
-        </nav>
-
         <section class="bi-platform-section bi-platform--ios" id="bi-guide-ios" tabindex="-1">
           <div class="bi-platform-top">
             <div class="bi-platform-intro">
-              <span class="bi-platform-badge bi-platform-badge--ios">PHẦN I · IPHONE (IOS · TESTFLIGHT)</span>
+              <span class="bi-platform-badge bi-platform-badge--ios">IPHONE · APPLE TESTFLIGHT</span>
               <h2 class="bi-platform-heading">HƯỚNG DẪN CÀI ĐẶT &amp; CẬP NHẬT ỨNG DỤNG BI TRÊN IPHONE</h2>
               <p>Để cài đặt ứng dụng <strong>HRP BI</strong> trên iPhone (qua TestFlight), bạn thực hiện theo 4 bước bên dưới hoặc quét nhanh mã QR lời mời.</p>
               <div class="bi-qr-box">
@@ -154,6 +133,7 @@ const articles = [
                   <div class="bi-qr-buttons">
                     <a class="bi-action-btn bi-action-btn--ios" href="https://testflight.apple.com/join/VGd3SbtC" target="_blank" rel="noopener noreferrer">Mở trong TestFlight ↗</a>
                     <a class="bi-action-btn bi-action-btn--ghost" href="#phien-ban-bi-iphone">Các bản cập nhật iOS →</a>
+                    <a class="bi-action-btn bi-action-btn--ghost" href="#bai-viet/cai-dat-app-bi-android">Bản cho Android →</a>
                   </div>
                   <p>Mở <strong>Camera mặc định của iPhone</strong> để quét mã QR, hoặc chạm nút trên nếu bạn đang đọc trực tiếp trên iPhone.</p>
                 </div>
@@ -239,11 +219,34 @@ const articles = [
             </div>
           </div>
         </section>
-
+      </div>
+    `,
+  },
+  {
+    id: 'cai-dat-app-bi-android',
+    pinRank: 0.5,
+    compactReadingLayout: true,
+    hideArticleSummary: true,
+    sample: true,
+    section: 'news',
+    category: 'update',
+    title: 'HƯỚNG DẪN CÀI ĐẶT & CẬP NHẬT APP BI TRÊN ANDROID',
+    summary: 'Quét mã QR mở trực tiếp trên Google Play để cài đặt, cấp quyền và cập nhật ứng dụng HRP BI trên điện thoại Android.',
+    keywords: 'cai dat cap nhat app bi hrp android google play ch play qr camera',
+    date: '2026-11-12',
+    minutes: 2,
+    image: 'hero.webp',
+    featured: true,
+    featuredPlatform: 'android',
+    featuredBadge: 'Android · Google Play',
+    featuredThumb: 'featured-android',
+    hideFeaturedSampleLabel: true,
+    body: `
+      <div class="bi-guide bi-guide-v2">
         <section class="bi-platform-section bi-platform--android" id="bi-guide-android" tabindex="-1">
           <div class="bi-platform-top">
             <div class="bi-platform-intro">
-              <span class="bi-platform-badge bi-platform-badge--android">PHẦN II · ANDROID (GOOGLE PLAY)</span>
+              <span class="bi-platform-badge bi-platform-badge--android">ANDROID · GOOGLE PLAY</span>
               <h2 class="bi-platform-heading">HƯỚNG DẪN CÀI ĐẶT &amp; CẬP NHẬT ỨNG DỤNG BI TRÊN ANDROID</h2>
               <p>Quét mã QR bằng điện thoại Android để mở ứng dụng <strong>HRP BI</strong> trên Google Play, hoặc chạm nút bên dưới nếu đang dùng điện thoại.</p>
               <div class="bi-qr-box">
@@ -251,6 +254,7 @@ const articles = [
                 <div class="bi-qr-actions">
                   <div class="bi-qr-buttons">
                     <a class="bi-action-btn bi-action-btn--android" href="https://play.google.com/store/apps/details?id=vn.hrpartner.bi" target="_blank" rel="noopener noreferrer">Mở trên Google Play ↗</a>
+                    <a class="bi-action-btn bi-action-btn--ghost" href="#bai-viet/cong-ho-tro-it">Bản cho iPhone →</a>
                   </div>
                   <p>Dùng Camera điện thoại để quét mã hoặc nhấn nút mở Google Play. <em>(Hình minh họa có thể khác đôi chút tùy dòng điện thoại Android).</em></p>
                 </div>
@@ -302,11 +306,22 @@ const articles = [
               <div class="bi-step-side-copy">
                 <span class="bi-step-num bi-step-num--android">Bước 04</span>
                 <h3>Cập nhật ứng dụng</h3>
-                <p>Khi có phiên bản mới, hãy quét lại mã QR trên đầu mục Android (hoặc nhấn <strong>Mở trên Google Play</strong>) để vào trang ứng dụng và bấm <strong>Cập nhật</strong>.</p>
+                <p>Khi có phiên bản mới, hãy quét lại mã QR trên đầu trang (hoặc nhấn <strong>Mở trên Google Play</strong>) để vào trang ứng dụng và bấm <strong>Cập nhật</strong>.</p>
               </div>
               <img class="bi-android-shot bi-android-shot--update" src="assets/bi-android-update-screen.png" alt="Ảnh Google Play có nút Cập nhật HRP BI được đánh dấu" width="412" height="847" loading="lazy" decoding="async">
             </li>
           </ol>
+
+          <div class="bi-notes-row" aria-label="Lưu ý quan trọng khi cài đặt trên Android">
+            <div class="bi-note-card bi-note-card--info">
+              <strong>✓ Đăng nhập sẵn tài khoản Google Play</strong>
+              <p>Đảm bảo điện thoại Android đã đăng nhập tài khoản Google trên <strong>CH Play (Google Play)</strong> để tải mới và nhận các bản cập nhật <strong>HRP BI</strong> nhanh chóng mà không mất dữ liệu đang dùng.</p>
+            </div>
+            <div class="bi-note-card bi-note-card--warn">
+              <strong>⚠ Cho phép đủ quyền khi mở ứng dụng lần đầu</strong>
+              <p>Trong lần đầu sử dụng các nghiệp vụ <em>Chấm công GPS</em> hoặc <em>Quét mã QR CCCD</em>, hãy chọn <strong>Trong khi dùng ứng dụng / Cho phép</strong> đối với Camera, Vị trí và Thông báo.</p>
+            </div>
+          </div>
         </section>
       </div>
     `,
@@ -775,7 +790,8 @@ const articles = [
             <p class="web-bi-lead"><strong>HRP BI</strong> là ứng dụng di động nội bộ trên <strong>điện thoại và máy tính bảng (iOS &amp; Android)</strong> của hệ thống <strong>HR Partner</strong>, hỗ trợ nhân viên văn phòng, chuyên viên tuyển dụng, quản lý dự án (QLDA), trưởng nhóm và ban lãnh đạo thực hiện các nghiệp vụ nhân sự – vận hành hằng ngày.</p>
             <p class="web-bi-sublead">Giao diện và các tính năng nghiệp vụ được đồng bộ thống nhất trên cả hai nền tảng <strong>iOS</strong> và <strong>Android</strong>; các mục menu và thao tác trong ứng dụng sẽ tự động hiển thị theo đúng vai trò và quyền hạn của từng tài khoản.</p>
             <div class="web-bi-cta-row">
-              <a class="bi-action-btn bi-action-btn--ios" href="#bai-viet/cong-ho-tro-it">Hướng dẫn cài đặt iOS &amp; Android →</a>
+              <a class="bi-action-btn bi-action-btn--ios" href="#bai-viet/cong-ho-tro-it">Cài đặt trên iPhone →</a>
+              <a class="bi-action-btn bi-action-btn--android" href="#bai-viet/cai-dat-app-bi-android">Cài đặt trên Android →</a>
               <a class="web-bi-url-chip" href="#bai-viet/gioi-thieu-web-bi">Xem nền tảng Web Mini BI →</a>
               <span class="web-bi-stat-pill">7 Nhóm chức năng · 6 Lưu ý quan trọng</span>
             </div>

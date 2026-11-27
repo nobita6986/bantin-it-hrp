@@ -40,7 +40,9 @@ const orderedArticles = [...articles].sort((a, b) => {
 });
 const news = orderedArticles.filter((article) => article.section === "news");
 const docs = orderedArticles.filter((article) => article.section === "docs");
-const featured = news.find((article) => article.featured) ?? news[0];
+const featuredArticles = news.filter((article) => article.featured);
+const featuredList = featuredArticles.length ? featuredArticles : (news[0] ? [news[0]] : []);
+const featuredSet = new Set(featuredList);
 const dateFormat = new Intl.DateTimeFormat("vi-VN", {
   day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC",
 });
@@ -122,29 +124,109 @@ function formatChangeLine(line) {
 
 function featuredCard(article) {
   const footerImage = article.featuredFooterImage;
-  return `<article class="home-panel home-panel--featured" aria-labelledby="featured-title">
+  const thumbVariant = article.featuredThumb;
+  const isAndroid = article.featuredPlatform === "android";
+  const headingId = `featured-title-${escapeHtml(article.id)}`;
+  return `<article class="home-panel home-panel--featured${isAndroid ? " home-panel--featured-android" : ""}" aria-labelledby="${headingId}">
     <div class="home-panel-badges">
-      <span class="featured-label">${icon("spark")} Tin nổi bật</span>
+      <span class="featured-label${isAndroid ? " featured-label--android" : ""}">${icon("spark")} Tin nổi bật</span>
+      ${article.featuredBadge ? `<span class="featured-platform-tag featured-platform-tag--${escapeHtml(article.featuredPlatform || "ios")}">${escapeHtml(article.featuredBadge)}</span>` : ""}
       ${article.sample && !article.hideFeaturedSampleLabel ? '<span class="sample-tag">Tin minh họa</span>' : ""}
     </div>
-    <h2 id="featured-title"><a href="${articleUrl(article)}">${escapeHtml(article.title)}</a></h2>
+    <h2 id="${headingId}"><a href="${articleUrl(article)}">${escapeHtml(article.title)}</a></h2>
     ${article.summary ? `<p class="home-feature-summary">${escapeHtml(article.summary)}</p>` : ""}
-    <div class="home-feature-footer${footerImage ? " home-feature-footer--with-image" : ""}">
+    <div class="home-feature-footer${footerImage || thumbVariant ? " home-feature-footer--with-image" : ""}">
       <div class="home-feature-actions">
         <div class="meta home-feature-meta">${icon("calendar")}${dateLabel(article)} <span aria-hidden="true">·</span> ${article.minutes} phút đọc</div>
-        <a class="button button-primary home-feature-button" href="${articleUrl(article)}">Đọc bài viết ${icon("arrow")}</a>
+        <a class="button ${isAndroid ? "button-android" : "button-primary"} home-feature-button" href="${articleUrl(article)}">Đọc bài viết ${icon("arrow")}</a>
       </div>
-      ${footerImage ? `
+      ${thumbVariant ? `
+        <a class="home-panel-thumb-link" href="${articleUrl(article)}" tabindex="-1" aria-hidden="true">${panelThumb(thumbVariant)}</a>` : (footerImage ? `
         <a class="home-feature-thumb" href="${articleUrl(article)}" tabindex="-1" aria-hidden="true">
           <img class="featured-footer-image" src="assets/${encodeURIComponent(footerImage.src)}"
             alt="${escapeHtml(footerImage.alt)}" width="${footerImage.width}" height="${footerImage.height}"
             loading="lazy" decoding="async">
-        </a>` : ""}
+        </a>` : "")}
     </div>
   </article>`;
 }
 
 function panelThumb(variant) {
+  if (variant === "featured-ios") {
+    return `<span class="home-panel-thumb home-panel-thumb--featured-ios">
+      <svg class="home-panel-thumb-bg" viewBox="0 0 120 58" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="thumbFeatIosLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#e2e8ff"/>
+            <stop offset="100%" stop-color="#c6d7ff"/>
+          </linearGradient>
+          <linearGradient id="thumbFeatIosRight" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#d8f3ff"/>
+            <stop offset="100%" stop-color="#b9d8ff"/>
+          </linearGradient>
+        </defs>
+        <rect width="120" height="58" fill="url(#thumbFeatIosRight)"/>
+        <polygon points="0,0 65,0 55,58 0,58" fill="url(#thumbFeatIosLeft)"/>
+        <line x1="65" y1="0" x2="55" y2="58" stroke="#ffffff" stroke-opacity="0.65" stroke-width="1"/>
+      </svg>
+      <span class="home-panel-thumb-grid">
+        <span class="home-panel-emblem">
+          <span class="home-emblem-squircle home-emblem-squircle--apple">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43Zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45Z"/>
+            </svg>
+          </span>
+          <span class="home-emblem-label">iPhone</span>
+        </span>
+        <span class="home-panel-emblem">
+          <span class="home-emblem-squircle home-emblem-squircle--indigo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12m0 0-4-4m4 4 4-4"/>
+              <path d="M5 19h14"/>
+            </svg>
+          </span>
+          <span class="home-emblem-label">TestFlight</span>
+        </span>
+      </span>
+    </span>`;
+  }
+  if (variant === "featured-android") {
+    return `<span class="home-panel-thumb home-panel-thumb--featured-android">
+      <svg class="home-panel-thumb-bg" viewBox="0 0 120 58" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="thumbFeatAndLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#d2fae8"/>
+            <stop offset="100%" stop-color="#a7f3d0"/>
+          </linearGradient>
+          <linearGradient id="thumbFeatAndRight" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#d9f5ff"/>
+            <stop offset="100%" stop-color="#bae6fd"/>
+          </linearGradient>
+        </defs>
+        <rect width="120" height="58" fill="url(#thumbFeatAndRight)"/>
+        <polygon points="0,0 65,0 55,58 0,58" fill="url(#thumbFeatAndLeft)"/>
+        <line x1="65" y1="0" x2="55" y2="58" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1"/>
+      </svg>
+      <span class="home-panel-thumb-grid">
+        <span class="home-panel-emblem">
+          <span class="home-emblem-squircle home-emblem-squircle--android">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.523 15.341a.857.857 0 1 1 .001-1.715.857.857 0 0 1-.001 1.715Zm-11.046 0a.857.857 0 1 1 .001-1.715.857.857 0 0 1-.001 1.715Zm11.405-6.02 1.997-3.459a.416.416 0 0 0-.721-.416l-2.022 3.503A12.14 12.14 0 0 0 12 8.018c-1.852 0-3.597.338-5.136.931L4.842 5.446a.416.416 0 0 0-.721.416l1.997 3.459C2.688 11.186.435 14.66.24 18.75h23.52c-.195-4.09-2.448-7.564-5.878-9.429Z"/>
+            </svg>
+          </span>
+          <span class="home-emblem-label">Android</span>
+        </span>
+        <span class="home-panel-emblem">
+          <span class="home-emblem-squircle home-emblem-squircle--teal">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M5 3.8v16.4c0 .7.8 1.1 1.4.7l13.2-8.2c.6-.3.6-1.1 0-1.4L6.4 3.1C5.8 2.7 5 3.1 5 3.8Z"/>
+            </svg>
+          </span>
+          <span class="home-emblem-label">CH Play</span>
+        </span>
+      </span>
+    </span>`;
+  }
   if (variant === "news") {
     return `<span class="home-panel-thumb home-panel-thumb--news">
       <svg class="home-panel-thumb-bg" viewBox="0 0 120 58" preserveAspectRatio="none" aria-hidden="true">
@@ -223,7 +305,7 @@ function panelThumb(variant) {
 }
 
 function latestNewsPanel() {
-  const latestNews = news.filter((item) => item !== featured).slice(0, 3);
+  const latestNews = news.filter((item) => !featuredSet.has(item)).slice(0, 3);
   return `<section class="home-panel home-panel--latest" aria-labelledby="featured-latest-title">
     <div class="home-panel-badges">
       <h2 class="featured-label" id="featured-latest-title">${icon("spark")} Tin mới đăng</h2>
@@ -292,7 +374,7 @@ function newsCard(article) {
 
 function updateNews() {
   const visible = news.filter((article) =>
-    article !== featured && (state.newsCategory === "all" || article.category === state.newsCategory));
+    !featuredSet.has(article) && (state.newsCategory === "all" || article.category === state.newsCategory));
   document.querySelector("#news-results").innerHTML = visible.length
     ? visible.map(newsCard).join("")
     : emptyState("Chưa có bài viết", "Hãy chọn một chủ đề khác để xem tin.");
@@ -307,7 +389,7 @@ function renderNews() {
       <p>Theo dõi các bản cập nhật, tính năng mới và thông báo từ phòng IT.</p>
     </section>
     <section class="home-highlights" aria-label="Tin nổi bật, tin mới đăng và phiên bản App BI trên iPhone">
-      ${featured ? featuredCard(featured) : ""}
+      ${featuredList.map(featuredCard).join("")}
       ${latestNewsPanel()}
       ${biIphoneUpdatesPanel()}
     </section>
@@ -476,7 +558,11 @@ function renderRoute(moveFocus = false) {
   let article;
   const isIosUpdates = routeHash === routes.biIphoneUpdates;
   if (routeHash.startsWith("#bai-viet/")) {
-    article = orderedArticles.find((item) => articleUrl(item) === routeHash || item.aliases?.some((alias) => `#bai-viet/${encodeURIComponent(alias)}` === routeHash));
+    if (routeHash === "#bai-viet/cong-ho-tro-it" && hashParams.get("jump") === "bi-guide-android") {
+      article = orderedArticles.find((item) => item.id === "cai-dat-app-bi-android");
+    } else {
+      article = orderedArticles.find((item) => articleUrl(item) === routeHash || item.aliases?.some((alias) => `#bai-viet/${encodeURIComponent(alias)}` === routeHash));
+    }
     section = article?.section;
     if (article) renderArticle(article);
     else renderNotFound();
