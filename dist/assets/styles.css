@@ -2627,6 +2627,48 @@ dialog[open]::backdrop {
   transition: background-color 260ms var(--ease-soft);
 }
 
+.web-bi-hero--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+.bi-password-showcase {
+  margin: 0;
+  padding: clamp(12px, 2vw, 18px);
+  border: 1px solid rgb(213 223 247 / 85%);
+  border-radius: 20px;
+  background: linear-gradient(180deg, #fff 0%, #f5f8ff 100%);
+  box-shadow: 0 12px 30px -10px rgb(30 42 94 / 10%);
+}
+.bi-password-showcase img {
+  width: 100%;
+  height: auto;
+  border: 1px solid #dce4f5;
+  border-radius: 13px;
+  box-shadow: 0 6px 20px -6px rgb(15 23 42 / 12%);
+}
+.bi-password-showcase figcaption {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  color: var(--muted);
+  font-size: .84rem;
+}
+.bi-password-showcase figcaption strong { color: var(--ink); }
+.article-body .bi-password-showcase figcaption a {
+  font-weight: 700;
+  white-space: nowrap;
+}
+.article-body .bi-step-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 840px) {
+  .article-body .bi-step-grid--3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation: none !important;

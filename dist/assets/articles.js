@@ -327,6 +327,145 @@ const articles = [
     `,
   },
   {
+    id: 'huong-dan-doi-mat-khau-bi',
+    pinRank: 0.8,
+    compactReadingLayout: true,
+    hideCategoryBadge: true,
+    hideArticleSummary: true,
+    jumpTargets: ['bi-password-steps', 'bi-password-notes'],
+    section: 'news',
+    category: 'feature',
+    title: 'Hướng dẫn Đổi Mật khẩu Tài khoản trên Hệ thống HRP BI',
+    summary: 'Các bước tự cập nhật mật khẩu mới cho tài khoản HRP BI trên nền tảng Web (bi.hrpartner.vn) và lưu ý đồng bộ đăng nhập trên ứng dụng Mobile.',
+    keywords: 'huong dan doi mat khau tai khoan bi hrp bi web mini bi password cap nhat mat khau bao mat dang nhap bi.hrpartner.vn',
+    date: '2026-12-03',
+    minutes: 3,
+    image: 'bi-doi-mat-khau.jpg',
+    body: `
+      <div class="web-bi-overview">
+        <section class="web-bi-hero web-bi-hero--single" aria-label="Giới thiệu hướng dẫn đổi mật khẩu tài khoản HRP BI">
+          <div class="web-bi-hero-copy">
+            <span class="web-bi-eyebrow"><span class="intro-dot" aria-hidden="true"></span> TÀI KHOẢN &amp; BẢO MẬT · HỆ THỐNG HRP BI</span>
+            <p class="web-bi-lead">Để chủ động bảo vệ tài khoản cá nhân và dữ liệu công việc, bạn có thể tự cập nhật mật khẩu đăng nhập hệ thống <strong>HRP BI</strong> trực tiếp trên trình duyệt Web bất cứ lúc nào. Hệ thống sẽ xác minh lại mật khẩu hiện tại trước khi áp dụng thay đổi.</p>
+            <p class="web-bi-sublead">Sau khi đổi thành công, mật khẩu mới có hiệu lực đồng bộ ngay cho tài khoản của bạn trên cả <strong>nền tảng Web Mini BI</strong> và <strong>ứng dụng di động HRP BI (iOS &amp; Android)</strong>.</p>
+            <div class="web-bi-cta-row">
+              <a class="bi-action-btn bi-action-btn--ios" href="https://bi.hrpartner.vn/dashboard/account/password" target="_blank" rel="noopener noreferrer">Mở trang Đổi mật khẩu BI ↗</a>
+              <a class="web-bi-url-chip" href="https://bi.hrpartner.vn/dashboard" target="_blank" rel="noopener noreferrer">bi.hrpartner.vn/dashboard/account/password</a>
+              <span class="web-bi-stat-pill">3 Bước thao tác · Tối thiểu 8 ký tự</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="web-bi-group web-bi-group--bi" id="bi-password-steps" tabindex="-1">
+          <div class="web-bi-group-head">
+            <span class="bi-platform-badge bi-platform-badge--ios">PHẦN 1 · THAO TÁC TRỰC TIẾP TRÊN WEB BI</span>
+            <h2>1. Các Bước Đổi Mật khẩu Tài khoản BI</h2>
+            <p>Thực hiện nhanh trong 3 bước theo vị trí được khoanh đỏ và chỉ mũi tên trên giao diện thực tế bên dưới.</p>
+          </div>
+
+          <figure class="bi-password-showcase">
+            <img src="assets/bi-doi-mat-khau.jpg" alt="Giao diện hướng dẫn mở menu tài khoản góc trên bên phải, chọn Đổi mật khẩu và điền biểu mẫu Mật khẩu mới trên bi.hrpartner.vn" width="1024" height="575" decoding="async">
+            <figcaption>
+              <span><strong>Hình minh họa thực tế:</strong> Mở menu tên tài khoản ở góc phải trên → chọn <strong>Đổi mật khẩu</strong> → điền biểu mẫu <strong>Mật khẩu mới</strong>.</span>
+              <a href="assets/bi-doi-mat-khau.jpg" target="_blank" rel="noopener noreferrer">Xem ảnh kích thước lớn ↗</a>
+            </figcaption>
+          </figure>
+
+          <ol class="bi-step-grid bi-step-grid--3">
+            <li class="bi-step-card">
+              <div class="bi-step-head">
+                <span class="bi-step-num">Bước 01</span>
+                <h3>Mở menu Đổi mật khẩu</h3>
+              </div>
+              <p>Đăng nhập vào <a href="https://bi.hrpartner.vn/dashboard" target="_blank" rel="noopener noreferrer">bi.hrpartner.vn</a>, nhấn vào <strong>Họ và tên tài khoản</strong> ở góc trên bên phải thanh điều hướng (cạnh biểu tượng chuông thông báo), sau đó chọn <strong>Đổi mật khẩu</strong>.</p>
+              <p class="bi-step-check"><strong>✓ Đường dẫn nhanh:</strong> Truy cập thẳng <code>bi.hrpartner.vn/dashboard/account/password</code> sau khi đã đăng nhập.</p>
+            </li>
+
+            <li class="bi-step-card">
+              <div class="bi-step-head">
+                <span class="bi-step-num">Bước 02</span>
+                <h3>Nhập thông tin mật khẩu mới</h3>
+              </div>
+              <p>Trong khung <strong>Mật khẩu mới</strong>, điền đầy đủ 3 ô:</p>
+              <ul class="web-bi-list">
+                <li><strong>Mật khẩu hiện tại:</strong> Nhập đúng mật khẩu đang dùng để xác minh.</li>
+                <li><strong>Mật khẩu mới:</strong> Tối thiểu <strong>8 ký tự</strong> và khác mật khẩu hiện tại.</li>
+                <li><strong>Xác nhận mật khẩu mới:</strong> Nhập lại trùng khớp mật khẩu mới.</li>
+              </ul>
+              <p class="bi-step-check"><strong>✓ Mẹo kiểm tra:</strong> Nhấn biểu tượng con mắt ở bên phải mỗi ô để hiện ký tự và kiểm tra trước khi lưu.</p>
+            </li>
+
+            <li class="bi-step-card">
+              <div class="bi-step-head">
+                <span class="bi-step-num">Bước 03</span>
+                <h3>Xác nhận lưu thay đổi</h3>
+              </div>
+              <p>Kiểm tra lại cả 3 trường thông tin rồi nhấn nút <strong>Đổi mật khẩu</strong> ở cuối biểu mẫu để hệ thống xác thực và áp dụng ngay mật khẩu mới.</p>
+              <p class="bi-step-check"><strong>✓ Hoàn tất:</strong> Dùng mật khẩu mới này cho các lần đăng nhập tiếp theo trên cả Web và App Mobile.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section class="web-bi-group web-bi-group--notes" id="bi-password-notes" tabindex="-1">
+          <div class="web-bi-group-head">
+            <span class="bi-platform-badge--notes">PHẦN 2 · QUY ĐỊNH MẬT KHẨU &amp; LƯU Ý BẢO MẬT</span>
+            <h2>2. Lưu ý Quan trọng Khi Đổi Mật khẩu</h2>
+            <p>Đảm bảo mật khẩu mới hợp lệ ngay lần đầu và đồng bộ suôn sẻ trên các thiết bị đang sử dụng.</p>
+          </div>
+
+          <div class="web-bi-grid">
+            <section class="web-bi-module">
+              <div class="web-bi-mod-head">
+                <span class="web-bi-mod-icon web-bi-mod-icon--notes" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+                </span>
+                <div class="web-bi-mod-titles">
+                  <span class="web-bi-mod-num web-bi-mod-num--notes">LƯU Ý 2.1 · TIÊU CHUẨN &amp; BỘ GÕ</span>
+                  <h3>2.1. Quy tắc đặt mật khẩu hợp lệ &amp; an toàn</h3>
+                </div>
+              </div>
+              <div class="hrp-callout hrp-callout--important">
+                <span class="hrp-callout-head">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                  IMPORTANT
+                </span>
+                <p class="hrp-callout-lead">Điều kiện bắt buộc &amp; khuyến nghị khi tạo mật khẩu mới:</p>
+                <ul class="web-bi-list">
+                  <li><strong>Độ dài tối thiểu:</strong> Mật khẩu mới phải có từ <strong>8 ký tự trở lên</strong> và <strong>không được trùng</strong> với mật khẩu hiện tại.</li>
+                  <li><strong>Độ mạnh mật khẩu:</strong> Nên kết hợp chữ hoa, chữ thường, chữ số và ký tự đặc biệt; hạn chế dùng ngày sinh hoặc chuỗi số dễ đoán.</li>
+                  <li><strong>Kiểm tra Caps Lock &amp; bộ gõ tiếng Việt:</strong> Tắt <code>Caps Lock</code> và chuyển bộ gõ sang tiếng Anh (<code>EN</code>) khi nhập mật khẩu để tránh tự động gộp dấu (như <code>aa → â</code>, <code>ow → ơ</code>).</li>
+                </ul>
+              </div>
+            </section>
+
+            <section class="web-bi-module">
+              <div class="web-bi-mod-head">
+                <span class="web-bi-mod-icon web-bi-mod-icon--notes" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 5.5h3"/><path d="M11 18.5h2"/></svg>
+                </span>
+                <div class="web-bi-mod-titles">
+                  <span class="web-bi-mod-num web-bi-mod-num--notes">LƯU Ý 2.2 · ĐỒNG BỘ APP &amp; CẤP LẠI MẬT KHẨU</span>
+                  <h3>2.2. Đăng nhập lại trên Mobile &amp; Khi quên mật khẩu cũ</h3>
+                </div>
+              </div>
+              <div class="hrp-callout hrp-callout--warning">
+                <span class="hrp-callout-head">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg>
+                  WARNING
+                </span>
+                <p class="hrp-callout-lead">Hai tình huống cần lưu ý sau khi đổi hoặc khi quên mật khẩu:</p>
+                <ul class="web-bi-list web-bi-list--notes">
+                  <li><strong>Ứng dụng HRP BI trên điện thoại (iOS &amp; Android):</strong> Nếu trước đó bạn bật <em>Lưu tài khoản đã đăng nhập</em> trên điện thoại, ở lần mở phiên mới sau khi đổi mật khẩu, hãy nhập lại mật khẩu mới để ứng dụng cập nhật thông tin lưu trên máy.</li>
+                  <li><strong>Trường hợp quên mật khẩu hiện tại:</strong> Tính năng tự đổi mật khẩu yêu cầu xác minh đúng <em>Mật khẩu hiện tại</em>. Nếu bạn quên mật khẩu đang sử dụng, vui lòng liên hệ <strong>Phòng Công Nghệ Thông Tin (IT)</strong> hoặc <strong>Admin hệ thống</strong> để được hỗ trợ đặt lại.</li>
+                </ul>
+              </div>
+            </section>
+          </div>
+        </section>
+      </div>
+    `,
+  },
+  {
     id: 'gioi-thieu-web-bi',
     pinRank: 1,
     compactReadingLayout: true,
